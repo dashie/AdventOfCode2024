@@ -188,6 +188,10 @@ public final class Board<T> {
         return v != null && v.equals(value);
     }
 
+    public Vector vector(Point p0, Point p1) {
+        return new Vector(p1.x - p0.x, p1.y - p0.y).absolute();
+    }
+
     public int forEach(BiFunction<Point, T, Integer> fn) {
         int result = 0;
         for (int m = 0; m < M; ++m) {

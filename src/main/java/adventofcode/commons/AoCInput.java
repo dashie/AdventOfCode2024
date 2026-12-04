@@ -107,6 +107,10 @@ public class AoCInput {
             .toList();
     }
 
+    public char[] toCharArray() {
+        return firstLine().toCharArray();
+    }
+
     public int[][] toIntMatrix() {
         return lines()
             .map(s -> s.chars()
