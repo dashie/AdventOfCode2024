@@ -109,14 +109,7 @@ public class LineEx implements CharSequence {
     }
 
     public MatcherEx match(String regex, int flags) {
-        Pattern p = Pattern.compile(regex, flags);
-        Matcher m = p.matcher(line);
-        if (!m.find()) throw new IllegalArgumentException("Invalid pattern \"%s\" on \"%s\"".formatted(regex, line));
-        String[] groups = new String[m.groupCount() + 1];
-        for (int i = 0; i < groups.length; ++i) {
-            groups[i] = m.group(i);
-        }
-        return new MatcherEx(groups);
+        return MatcherEx.match(line, regex, flags);
     }
 
     public int[] getArrayOfInt(String regex, String splitRegex) {

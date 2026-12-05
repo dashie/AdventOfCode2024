@@ -61,6 +61,16 @@ public class AoCInput {
             .toList();
     }
 
+    public List<String> splitToLines(String splitRule) {
+        return Arrays.asList(inputText.split(splitRule));
+    }
+
+    public List<LineEx> splitToLineExs(String splitRule) {
+        return Arrays.asList(inputText.split(splitRule))
+            .stream().map(LineEx::new)
+            .toList();
+    }
+
     public static AoCInput fromReader(Reader reader) throws IOException {
         StringBuilder sb = new StringBuilder(65536);
         char[] buffer = new char[65536];

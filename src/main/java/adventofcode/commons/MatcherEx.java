@@ -1,5 +1,6 @@
 package adventofcode.commons;
 
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static java.lang.Double.parseDouble;
@@ -11,6 +12,27 @@ import static java.lang.Long.parseLong;
  *
  */
 public class MatcherEx {
+
+    /**
+     *
+     */
+    public static MatcherEx match(String str, String regex) {
+        return match(str, regex, 0);
+    }
+
+    /**
+     *
+     */
+    public static MatcherEx match(String str, String regex, int flags) {
+        Pattern p = Pattern.compile(regex, flags);
+        Matcher m = p.matcher(str);
+        if (!m.find()) throw new IllegalArgumentException("Invalid pattern \"%s\" on \"%s\"".formatted(regex, str));
+        String[] groups = new String[m.groupCount() + 1];
+        for (int i = 0; i < groups.length; ++i) {
+            groups[i] = m.group(i);
+        }
+        return new MatcherEx(groups);
+    }
 
     public static final Pattern BOOLEAN_PATTERN = Pattern.compile("0|f|false|n|no", Pattern.CASE_INSENSITIVE);
 
